@@ -7,8 +7,8 @@ describe("content", () => {
     expect(content.identity.role).toBe("Backend & Full-Stack Developer");
     expect(content.identity.email).toMatch(/@/);
   });
-  it("has exactly 6 featured projects", () => {
-    expect(content.featuredProjects).toHaveLength(6);
+  it("has the four selected projects", () => {
+    expect(content.featuredProjects.map(p => p.id)).toEqual(["ogisback", "1971win-bd", "smart-finance", "elysian"]);
   });
   it("has at least 6 archive projects", () => {
     expect(content.archiveProjects.length).toBeGreaterThanOrEqual(6);
@@ -22,7 +22,12 @@ describe("content", () => {
       expect(p.category).toBeTruthy();
       expect(p.description).toBeTruthy();
       expect(p.tech.length).toBeGreaterThan(0);
-      expect(p.image).toBeTruthy();
+      // Images are optional; case studies may use the abstract preview.
+      if ("image" in p) expect(p.image).toMatch(/^\//);
+      if ("images" in p) {
+        expect(p.images.length).toBeGreaterThan(0);
+        p.images.forEach(image => expect(image).toMatch(/^\//));
+      }
     }
   });
 });

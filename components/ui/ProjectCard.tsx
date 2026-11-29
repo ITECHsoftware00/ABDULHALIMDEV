@@ -21,7 +21,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, margin: "-15% 0px" }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="group grid grid-cols-1 md:grid-cols-12 overflow-hidden rounded-2xl border border-[rgb(var(--line))]/15 bg-[rgb(var(--fg))]/[0.015] hover:bg-[rgb(var(--fg))]/[0.04] transition-colors duration-500"
+      className="glass-project group grid grid-cols-1 md:grid-cols-12 overflow-hidden rounded-2xl"
       data-cursor={project.liveUrl ? "link" : undefined}
     >
       {/* LEFT — meta + copy */}
@@ -89,7 +89,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest pb-1 border-b border-[rgb(var(--accent))] w-fit hover:text-[rgb(var(--accent))] transition-colors"
+              className="glass-surface glass-action inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest w-fit"
               data-cursor="link"
             >
               View live <span aria-hidden>↗</span>

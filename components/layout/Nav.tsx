@@ -25,15 +25,13 @@ export function Nav() {
     <header className="fixed top-4 inset-x-0 z-50 px-4 md:px-6 pointer-events-none">
       <nav
         className={cn(
-          "pointer-events-auto mx-auto max-w-fit flex items-center justify-between gap-8 md:gap-16 px-4 md:px-6 py-3 rounded-full transition-all duration-500",
-          scrolled
-            ? "bg-[rgb(var(--bg))]/20 backdrop-blur-2xl border border-[rgb(var(--line))]/20 shadow-[0_8px_30px_rgb(0_0_0_/0.1)]"
-            : "bg-[rgb(var(--bg))]/5 backdrop-blur-xl border border-[rgb(var(--line))]/20 shadow-[0_4px_20px_rgb(0_0_0_/0.05)]"
+          "glass-surface glass-nav pointer-events-auto mx-auto w-full max-w-[760px] flex items-center justify-between gap-4 md:gap-8 px-4 md:px-6 py-[5px] rounded-full",
+          scrolled && "glass-nav-scrolled"
         )}
       >
         <Link
           href="#top"
-          className="font-display font-extrabold text-sm md:text-base tracking-[0.05em] uppercase px-2 md:px-3"
+          className="font-display font-extrabold text-xs md:text-sm tracking-[0.05em] uppercase px-2 md:px-3"
           data-cursor="link"
         >
           {content.identity.name.split(" ")[0].toUpperCase()}

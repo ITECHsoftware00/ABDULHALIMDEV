@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { ArchiveList } from "@/components/ui/ArchiveList";
 
 const items = [
@@ -15,9 +14,8 @@ describe("ArchiveList", () => {
     expect(screen.getByRole("button", { name: /browse archive/i })).toBeInTheDocument();
   });
   it("expands the list when the toggle is clicked", async () => {
-    const user = userEvent.setup();
     render(<ArchiveList projects={items} />);
-    await user.click(screen.getByRole("button", { name: /browse archive/i }));
+    fireEvent.click(screen.getByRole("button", { name: /browse archive/i }));
     expect(screen.getByText("Alpha")).toBeInTheDocument();
     expect(screen.getByText("Beta")).toBeInTheDocument();
   });

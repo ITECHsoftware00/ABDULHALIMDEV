@@ -1,5 +1,6 @@
 "use client";
 
+import { InkBackground } from "@/components/ui/InkBackground";
 import { content } from "@/lib/content";
 import { RevealText } from "@/components/ui/RevealText";
 
@@ -10,8 +11,9 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-[80svh] overflow-hidden px-6 md:px-10 pt-20 md:pt-24 pb-16 flex flex-col"
+      className="ink-surface relative min-h-[80svh] overflow-hidden px-6 md:px-10 pt-28 md:pt-28 pb-16 flex flex-col"
     >
+      <InkBackground />
       {/* Eyebrow — tiny mono role line, top-left */}
       <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.25em] opacity-60">
         {content.identity.role}
@@ -19,12 +21,16 @@ export function Hero() {
 
       {/* Massive name — sized to fit each word on one line */}
       <h1 className="mt-auto pt-16 md:pt-20 font-display font-extrabold uppercase leading-[0.86] tracking-tight text-[clamp(36px,7vw,118px)]">
+        <span className="heading-light" data-text={first}>
         <RevealText as="span" splitBy="char" className="block whitespace-nowrap">
           {first}
         </RevealText>
+        </span>
+        <span className="heading-light" data-text={last}>
         <RevealText as="span" splitBy="char" className="block whitespace-nowrap" delay={0.15}>
           {last}
         </RevealText>
+        </span>
       </h1>
 
       {/* Bottom info row — bio left, pills stacked right (matches dvdrod) */}
@@ -36,15 +42,15 @@ export function Hero() {
         </p>
 
         <div className="md:col-span-3 md:col-start-10 flex flex-col items-start md:items-end gap-2 font-mono text-[10px] uppercase tracking-widest">
-          <span className="inline-flex items-center gap-2 border border-[rgb(var(--line))]/25 rounded-full px-3 py-1.5 whitespace-nowrap">
+          <span className="glass-surface glass-badge inline-flex items-center gap-2 rounded-full px-3 py-1.5 whitespace-nowrap">
             <span className="size-1.5 rounded-full bg-[rgb(var(--accent))] animate-pulse" />
             {content.identity.available ? "Available for work" : "Booked"}
           </span>
-          <span className="inline-flex items-center gap-2 border border-[rgb(var(--line))]/20 rounded-full px-3 py-1.5 whitespace-nowrap">
+          <span className="glass-surface glass-badge inline-flex items-center gap-2 rounded-full px-3 py-1.5 whitespace-nowrap">
             <span className="opacity-50">Based</span>
             <span>{content.identity.location}</span>
           </span>
-          <span className="inline-flex items-center gap-2 border border-[rgb(var(--line))]/20 rounded-full px-3 py-1.5 whitespace-nowrap">
+          <span className="glass-surface glass-badge inline-flex items-center gap-2 rounded-full px-3 py-1.5 whitespace-nowrap">
             <span className="opacity-50">Tenure</span>
             <span>{content.identity.yearsExperience}+ yrs · 15+ projects</span>
           </span>

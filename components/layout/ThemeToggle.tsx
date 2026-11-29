@@ -19,12 +19,12 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={() => setTheme(next)}
       aria-label="Toggle theme"
       className={cn(
-        "inline-flex items-center gap-2 px-4 py-2 rounded-full border font-mono text-xs uppercase tracking-widest",
-        "border-[rgb(var(--line))] text-[rgb(var(--fg))] hover:bg-[rgb(var(--fg))] hover:text-[rgb(var(--bg))] transition-colors",
+        "glass-control inline-flex items-center gap-2 px-4 py-2 rounded-full font-mono text-xs uppercase tracking-widest",
+        "text-[rgb(var(--fg))]",
         className
       )}
     >
-      <span className="inline-block size-3 rounded-full bg-[rgb(var(--fg))]" aria-hidden />
+      <span className="inline-block size-3 rounded-full bg-current" aria-hidden />
       {label}
     </button>
   );

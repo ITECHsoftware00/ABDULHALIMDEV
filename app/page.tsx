@@ -1,3 +1,4 @@
+import { PortfolioIntro } from "@/components/layout/PortfolioIntro";
 import { ClientEffects } from "@/components/layout/ClientEffects";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
@@ -9,6 +10,7 @@ import { Contact } from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
+      <PortfolioIntro />
       <a
         href="#work"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-[rgb(var(--accent))] focus:text-[rgb(var(--bg))] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest"
@@ -17,7 +19,7 @@ export default function Home() {
       </a>
       <ClientEffects />
       <Nav />
-      <main>
+      <main id="portfolio-content" tabIndex={-1}>
         <Hero />
         <About />
         <Work />
