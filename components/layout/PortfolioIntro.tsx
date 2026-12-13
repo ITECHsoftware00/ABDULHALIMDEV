@@ -10,7 +10,7 @@ export function PortfolioIntro() {
   const skip = useRef<HTMLButtonElement>(null);
   const hadFocus = useRef(false);
   const name = content.identity.name.split(" ")[0].toUpperCase();
-  const role = "BACKEND & FULL - STACK DEVELOPER";
+  const role = content.identity.role.toUpperCase();
   useEffect(() => {
     if (!visible) {
       if (hadFocus.current) document.getElementById("portfolio-content")?.focus({ preventScroll: true });
@@ -31,9 +31,9 @@ export function PortfolioIntro() {
       ...Array.from({ length: name.length }, (_, index) =>
         window.setTimeout(() => setRevealed(index + 1), 300 + index * 240)),
       ...Array.from({ length: role.length }, (_, index) =>
-        window.setTimeout(() => setRevealed(name.length + index + 1), roleStartsAt + index * 50)),
+        window.setTimeout(() => setRevealed(name.length + index + 1), roleStartsAt + index * 30)),
     ];
-    const openingAt = roleStartsAt + (role.length - 1) * 50 + 500;
+    const openingAt = roleStartsAt + (role.length - 1) * 30 + 500;
     const exit = window.setTimeout(() => setLeaving(true), openingAt);
     const finish = window.setTimeout(() => setVisible(false), openingAt + 850);
     const preference = () => { if (reduced.matches) setVisible(false); };
@@ -50,7 +50,7 @@ export function PortfolioIntro() {
   return (
     <>
       <div id="portfolio-intro" className="portfolio-intro" data-leaving={leaving}
-        role="dialog" aria-modal="true" aria-label="Abdulhalim, Backend & Full - Stack Developer — loading portfolio"
+        role="dialog" aria-modal="true" aria-label={`Abdulhalim, ${content.identity.role} — loading portfolio`}
         onKeyDown={event => {
           if (event.key === "Escape") setVisible(false);
           if (event.key === "Tab") { event.preventDefault(); skip.current?.focus(); }

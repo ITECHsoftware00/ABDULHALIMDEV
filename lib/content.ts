@@ -20,8 +20,21 @@ export type Pillar = { number: string; title: string; description: string };
 export const content = {
   identity: {
     name: "Abdulhalim Oladimeji",
-    role: "Backend & Full-Stack Developer",
-    tagline: "API integration · Real-time systems · Blockchain.",
+    role: "AI-Powered Product Builder & Digital Solutions Specialist",
+    tagline: "AI-Powered Development · Product Building",
+    intro: [
+      "I turn ideas into functional digital products. Combining AI-powered development tools, product thinking and modern technologies, I help startups and businesses bring their digital ideas to life.",
+      "From websites and web applications to mobile apps, SaaS platforms and AI-powered solutions, I focus on building products that solve real problems.",
+    ],
+    specialties: [
+      "AI-Assisted Product Development",
+      "Website & Web Application Development",
+      "Mobile App Development",
+      "AI Agents & AI Chatbots",
+      "SaaS & Digital Product Development",
+      "E-commerce & Shopify Solutions",
+      "Product Planning & Development Management",
+    ],
     email: "tsolution418@gmail.com",
     phone: "+380 951 594 897",
     location: "Remote · Worldwide",
@@ -32,10 +45,10 @@ export const content = {
       github: "https://github.com/ITECHsoftware00",
     },
     cvUrl: "/cv.html",
-    avatarUrl: "/profile.jpeg", // Using the updated profile picture
+    avatarUrl: "/profile-studio.jpeg",
   },
 
-  about: `Backend & Full-Stack Developer with 4+ years delivering production-grade APIs, real-time apps, and blockchain platforms for clients across UAE, Nigeria, and Europe. I've shipped 15+ projects end-to-end — authentication systems, crypto payment gateways, DeFi smart contracts — with a relentless focus on security, scale, and clean architecture.`,
+  about: `I turn ideas into functional digital products. Combining AI-powered development tools, product thinking and modern technologies, I help startups and businesses bring their digital ideas to life. From websites and web applications to mobile apps, SaaS platforms and AI-powered solutions, I focus on building products that solve real problems.`,
 
   featuredProjects: [
     {
@@ -105,14 +118,14 @@ export const content = {
   ] satisfies Project[],
 
   stackGroups: [
-    { title: "Core Languages", items: ["JavaScript", "TypeScript", "PHP", "Dart", "Solidity", "Rust"] },
-    { title: "Backend", items: ["Node.js", "Express", "Laravel", "Spring Boot", "REST APIs"] },
-    { title: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Framer Motion"] },
-    { title: "Mobile", items: ["Flutter", "React Native"] },
-    { title: "Blockchain", items: ["Smart Contracts", "DeFi", "NFT", "Web3.js", "ERC-721", "IPFS"] },
-    { title: "Realtime & Auth", items: ["WebSockets", "Firebase Realtime", "JWT", "RBAC", "OAuth"] },
-    { title: "Data & DevOps", items: ["PostgreSQL", "MongoDB", "Firebase", "Docker", "Git"] },
-    { title: "Payments", items: ["Stripe", "Crypto Checkout", "Wallet Connect", "MetaMask"] },
+    { title: "AI Development", items: ["Lovable", "Cursor", "Claude Code", "Qoder", "v0.dev", "Google AI Studio"] },
+    { title: "Frontend", items: ["React", "Next.js", "HTML", "CSS", "JavaScript", "Tailwind CSS"] },
+    { title: "Backend & Database", items: ["Supabase", "Firebase", "Node.js", "Laravel"] },
+    { title: "Mobile Development", items: ["React Native", "Expo"] },
+    { title: "Design & Prototyping", items: ["Figma", "UI/UX Prototyping", "Responsive Design"] },
+    { title: "AI Solutions", items: ["AI Agents", "AI Chatbots", "AI Integrations", "API Integration"] },
+    { title: "Development Tools", items: ["GitHub", "Git", "VS Code", "Antigravity"] },
+    { title: "Product Management", items: ["Product Planning", "Project Coordination", "Requirements & Delivery"] },
   ] satisfies StackGroup[],
 
   experience: [

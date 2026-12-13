@@ -4,7 +4,9 @@ import { content } from "@/lib/content";
 describe("content", () => {
   it("has identity fields", () => {
     expect(content.identity.name).toBe("Abdulhalim Oladimeji");
-    expect(content.identity.role).toBe("Backend & Full-Stack Developer");
+    expect(content.identity.role).toBe("AI-Powered Product Builder & Digital Solutions Specialist");
+    expect(content.identity.intro.length).toBe(2);
+    expect(content.identity.specialties.length).toBe(7);
     expect(content.identity.email).toMatch(/@/);
   });
   it("has the four selected projects", () => {

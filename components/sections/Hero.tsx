@@ -33,26 +33,24 @@ export function Hero() {
         </span>
       </h1>
 
-      {/* Bottom info row — bio left, pills stacked right (matches dvdrod) */}
+      {/* Bottom info row — intro left, availability pills stacked right */}
       <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-end">
-        <p className="md:col-span-6 lg:col-span-5 text-base md:text-lg leading-[1.55] opacity-80 max-w-[44ch]">
-          {content.identity.yearsExperience}+ years shipping production-grade APIs, real-time apps,
-          and blockchain platforms for clients across UAE, Nigeria, and Europe. Backend-first,
-          full-stack capable, security-aware.
-        </p>
+        <div className="md:col-span-6 lg:col-span-5 flex flex-col gap-3 text-base md:text-lg leading-[1.55] opacity-80 max-w-[48ch]">
+          {content.identity.intro.map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
+          ))}
+        </div>
 
-        <div className="md:col-span-3 md:col-start-10 flex flex-col items-start md:items-end gap-2 font-mono text-[10px] uppercase tracking-widest">
+        <div className="md:col-span-4 md:col-start-9 flex flex-col items-start md:items-end gap-2 font-mono text-[10px] uppercase tracking-widest">
           <span className="glass-surface glass-badge inline-flex items-center gap-2 rounded-full px-3 py-1.5 whitespace-nowrap">
             <span className="size-1.5 rounded-full bg-[rgb(var(--accent))] animate-pulse" />
-            {content.identity.available ? "Available for work" : "Booked"}
+            {content.identity.available ? "Available for collaboration" : "Booked"}
           </span>
           <span className="glass-surface glass-badge inline-flex items-center gap-2 rounded-full px-3 py-1.5 whitespace-nowrap">
-            <span className="opacity-50">Based</span>
             <span>{content.identity.location}</span>
           </span>
           <span className="glass-surface glass-badge inline-flex items-center gap-2 rounded-full px-3 py-1.5 whitespace-nowrap">
-            <span className="opacity-50">Tenure</span>
-            <span>{content.identity.yearsExperience}+ yrs · 15+ projects</span>
+            <span>{content.identity.tagline}</span>
           </span>
         </div>
       </div>

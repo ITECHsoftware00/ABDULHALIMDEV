@@ -34,23 +34,36 @@ export function About() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 lg:gap-20 items-start">
             
             {/* Image Box */}
-            <motion.div 
+            <motion.div
               initial={reduce ? false : { opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10% 0px" }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="md:col-span-5 lg:col-span-4 relative group"
+              className="md:col-span-5 lg:col-span-4 md:sticky md:top-28 relative group"
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[rgb(var(--muted))]/10">
-                {/* Darkening Overlay (as requested: a little darker, perfectly visible) */}
-                <div className="absolute inset-0 bg-black/25 mix-blend-multiply z-10 transition-opacity duration-500 group-hover:bg-black/10" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10 z-10" />
-                
-                <img 
-                  src="/profile.jpeg" 
-                  alt="Abdulhalim - Senior Full-Stack Developer" 
-                  className="absolute inset-0 w-full h-full object-cover object-center grayscale-[15%] contrast-125 transition-transform duration-700 group-hover:scale-105"
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[rgb(var(--line))]/20 bg-[#111111]">
+                {/* Soft edge vignette to blend seamlessly into the dark surface */}
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_55%,rgba(13,13,13,0.65)_100%)] z-10" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent z-10" />
+
+                <img
+                  src={content.identity.avatarUrl}
+                  alt={`${content.identity.name} — ${content.identity.role}`}
+                  className="absolute inset-0 w-full h-full object-cover object-top contrast-110 transition-transform duration-700 group-hover:scale-105"
                 />
+
+                {/* Minimal bottom caption bar */}
+                <div className="absolute inset-x-0 bottom-0 z-20 p-5 flex items-end justify-between gap-4 border-t border-white/10 bg-black/35 backdrop-blur-sm">
+                  <div className="min-w-0">
+                    <p className="font-display text-sm uppercase tracking-wider text-white truncate">
+                      {content.identity.name}
+                    </p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60 truncate mt-0.5">
+                      Product Builder · {content.identity.location}
+                    </p>
+                  </div>
+                  <span className="size-2 shrink-0 rounded-full bg-[rgb(var(--accent))]" aria-hidden />
+                </div>
               </div>
             </motion.div>
 
@@ -66,35 +79,25 @@ export function About() {
                 Engineering <span className="text-[rgb(var(--accent))]">resilient</span> digital experiences.
               </motion.h3>
 
-              <motion.p
-                initial={reduce ? false : { y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true, margin: "-10% 0px" }}
-                transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="text-base md:text-[18px] leading-[1.65] text-[rgb(var(--fg))]/60 max-w-[60ch] font-medium"
-              >
-                Hi, I'm Abdulhalim. Over the past four years, I've engineered robust full-stack solutions for clients across the UAE, Nigeria, and Europe, focusing on luxury e-commerce, fitness platforms, and Web3 architectures.
-              </motion.p>
-
-              <motion.p
-                initial={reduce ? false : { y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true, margin: "-10% 0px" }}
-                transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="text-base md:text-[18px] leading-[1.65] text-[rgb(var(--fg))]/60 max-w-[60ch] font-medium"
-              >
-                My approach is strictly <span className="text-[rgb(var(--fg))]">architecture-first.</span> I believe in deeply understanding business constraints and user psychology before writing a single line of code.
-              </motion.p>
-
-              <motion.p
-                initial={reduce ? false : { y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true, margin: "-10% 0px" }}
-                transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="text-base md:text-[18px] leading-[1.65] text-[rgb(var(--fg))]/60 max-w-[60ch] font-medium"
-              >
-                I take ownership of the <span className="text-[rgb(var(--fg))]">entire product lifecycle</span>—from early system design to shipping flawless UI components. I thrive in environments where technical decisions are debated and crafted with precision.
-              </motion.p>
+              {[
+                "Hi, I'm Abdulhalim. I'm an AI-powered product builder and digital solutions specialist passionate about turning ideas into functional digital products.",
+                "I work with modern AI development tools and technologies to bring websites, web applications, mobile apps, SaaS platforms and intelligent AI solutions to life.",
+                "My approach starts with understanding the business, its goals, the people using the product, and the problem we're trying to solve. From there, I plan the product, coordinate its development and use AI-powered tools to accelerate the building process.",
+                "I also collaborate with experienced developers when a project requires deeper engineering expertise, particularly in complex backend systems, integrations and technical infrastructure.",
+                "I believe great digital products are built through a combination of clear thinking, good design, the right technology and effective execution.",
+                "My goal is simple: turn ideas into useful digital experiences that solve real problems and create value for businesses.",
+              ].map((paragraph, i) => (
+                <motion.p
+                  key={i}
+                  initial={reduce ? false : { y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true, margin: "-10% 0px" }}
+                  transition={{ duration: 0.7, delay: 0.08 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-base md:text-[18px] leading-[1.65] text-[rgb(var(--fg))]/60 max-w-[60ch] font-medium"
+                >
+                  {paragraph}
+                </motion.p>
+              ))}
 
               <div className="mt-4 flex flex-wrap items-center gap-6">
                 <MagneticLink
@@ -108,7 +111,7 @@ export function About() {
             </div>
           </div>
 
-          {/* BOTTOM: Experience + Stack (Side by side on desktop) */}
+          {/* BOTTOM: Experience + Toolkit (Side by side on desktop) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 pt-12 border-t border-[rgb(var(--line))]/10">
             
             {/* Experience block */}
@@ -145,11 +148,16 @@ export function About() {
               </div>
             </div>
 
-            {/* Stack block */}
+            {/* Toolkit block */}
             <div>
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] opacity-50 mb-8 pb-3 border-b border-[rgb(var(--line))]/20">
-                Technical Stack
-              </h3>
+              <div className="mb-8 pb-3 border-b border-[rgb(var(--line))]/20 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] opacity-50">
+                  My Toolkit
+                </h3>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-40">
+                  AI Development & Digital Product Building
+                </span>
+              </div>
               <ul className="flex flex-col">
                 {content.stackGroups.map((g, i) => (
                   <motion.li
@@ -158,7 +166,7 @@ export function About() {
                     whileInView={{ x: 0, opacity: 1 }}
                     viewport={{ once: true, margin: "-10% 0px" }}
                     transition={{ duration: 0.4, delay: 0.02 * i }}
-                    className="grid grid-cols-[120px_1fr] items-baseline gap-4 py-4 border-b border-[rgb(var(--line))]/10"
+                    className="grid grid-cols-[150px_1fr] sm:grid-cols-[180px_1fr] items-baseline gap-4 py-4 border-b border-[rgb(var(--line))]/10"
                   >
                     <span className="font-mono text-[10px] uppercase tracking-widest text-[rgb(var(--accent))] font-bold">
                       {g.title}
